@@ -1,38 +1,51 @@
-/* ====== PENGATURAN: ubah bagian ini ====== */
-var TANGGAL_ACARA = new Date('2026-12-11T10:00:00+07:00'); // WIB
-var VOLUME_MUSIK = 0.7;         // 0 sampai 1
-var DETIK_SLIDE = 4;            // jeda antar foto galeri (detik)
-var DETIK_LATAR = 5;            // jeda antar foto latar mempelai (detik)
-/* ========================================= */
+/* ====== Pengaturan ====== */
+var TANGGAL_ACARA = new Date('2026-12-11T10:00:00+07:00');
+var VOLUME_MUSIK = 0.7;
+var DETIK_SLIDE = 4;
+var DETIK_LATAR = 5;
 
-// Nama tamu dari tautan, contoh: index.html?to=Budi+Santoso
-try {
-    var to = new URLSearchParams(location.search).get('to');
-    if (to) document.getElementById('namaTamu').textContent = to;
-} catch (e) { }
+/* ====== Nama tamu dari URL ====== */
+var parameterNama = new URLSearchParams(location.search);
+var namaTamu = (parameterNama.get('nama') || parameterNama.get('to') || '').trim();
+var elemenNamaTamu = document.getElementById('namaTamu');
+if (namaTamu && elemenNamaTamu) elemenNamaTamu.textContent = namaTamu;
 
 /* ===== Musik & tombol buka undangan ===== */
 var musik = document.getElementById('musik');
 var btnMusik = document.getElementById('btnMusik');
+var btnBuka = document.getElementById('btnBuka');
+var cover = document.getElementById('cover');
 
 function ikonMusik() {
+    if (!musik || !btnMusik) return;
     btnMusik.classList.toggle('main', !musik.paused);
     btnMusik.setAttribute('aria-label', musik.paused ? 'Putar musik' : 'Jeda musik');
 }
-musik.addEventListener('play', ikonMusik);
-musik.addEventListener('pause', ikonMusik);
 
-btnMusik.addEventListener('click', function () {
-    if (musik.paused) { musik.play(); } else { musik.pause(); }
-});
+if (musik && btnMusik) {
+    musik.addEventListener('play', ikonMusik);
+    musik.addEventListener('pause', ikonMusik);
 
-document.getElementById('btnBuka').addEventListener('click', function () {
-    document.getElementById('cover').classList.add('buka');
-    document.body.classList.remove('terkunci');
-    btnMusik.classList.add('tampil');
-    musik.volume = VOLUME_MUSIK;
-    musik.play().catch(ikonMusik);
-});
+    btnMusik.addEventListener('click', function () {
+        if (musik.paused) {
+            musik.play().catch(ikonMusik);
+        } else {
+            musik.pause();
+        }
+    });
+}
+
+if (btnBuka) {
+    btnBuka.addEventListener('click', function () {
+        if (cover) cover.classList.add('buka');
+        document.body.classList.remove('terkunci');
+        if (btnMusik) btnMusik.classList.add('tampil');
+        if (musik) {
+            musik.volume = VOLUME_MUSIK;
+            musik.play().catch(ikonMusik);
+        }
+    });
+}
 
 /* ===== Hitung mundur ===== */
 function hitung() {
@@ -48,18 +61,33 @@ setInterval(hitung, 1000);
 /* ===== Salin nomor rekening ===== */
 (function () {
     var tombol = document.querySelectorAll('.salin');
+
     function salinTeks(teks, selesai) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(teks).then(selesai, function () { cadangan(teks, selesai); });
-        } else { cadangan(teks, selesai); }
+            navigator.clipboard.writeText(teks).then(selesai, function () {
+                cadangan(teks, selesai);
+            });
+        } else {
+            cadangan(teks, selesai);
+        }
     }
+
     function cadangan(teks, selesai) {
         var t = document.createElement('textarea');
-        t.value = teks; t.style.position = 'fixed'; t.style.opacity = '0';
-        document.body.appendChild(t); t.select();
-        try { document.execCommand('copy'); selesai(); } catch (e) { }
+        t.value = teks;
+        t.style.position = 'fixed';
+        t.style.opacity = '0';
+        document.body.appendChild(t);
+        t.select();
+        try {
+            document.execCommand('copy');
+            selesai();
+        } catch (e) {
+            console.error('Gagal menyalin nomor rekening.', e);
+        }
         document.body.removeChild(t);
     }
+
     for (var i = 0; i < tombol.length; i++) {
         (function (btn) {
             btn.addEventListener('click', function () {
@@ -105,16 +133,17 @@ setInterval(hitung, 1000);
         titik[n].classList.add('aktif');
         now = n;
     }
+
     function mulai() {
         clearInterval(timer);
         if (window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
         timer = setInterval(function () { pindah(now + 1); }, DETIK_SLIDE * 1000);
     }
-    titik[0].classList.add('aktif');
+
+    if (titik.length) titik[0].classList.add('aktif');
     slider.querySelector('.prev').addEventListener('click', function () { pindah(now - 1); mulai(); });
     slider.querySelector('.next').addEventListener('click', function () { pindah(now + 1); mulai(); });
 
-    // geser dengan jari
     var x0 = null;
     slider.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
     slider.addEventListener('touchend', function (e) {
@@ -152,4 +181,59 @@ setInterval(hitung, 1000);
         i = (i + 1) % foto.length;
         foto[i].classList.add('aktif');
     }, DETIK_LATAR * 1000);
+})();
+
+/* ===== Ucapan & doa melalui WhatsApp ===== */
+(function () {
+    var inputNama = document.getElementById('namaPengirim');
+    var inputUcapan = document.getElementById('isiUcapan');
+    var tombol = document.getElementById('btnUcapan');
+    var NOMOR_WA_TUJUAN = '6285602694250';
+
+    if (!inputNama || !inputUcapan || !tombol) return;
+
+    if (namaTamu) {
+        inputNama.value = namaTamu;
+        inputNama.readOnly = true;
+        inputNama.placeholder = 'Nama sesuai undangan';
+    }
+
+    if (!inputUcapan.value.trim()) {
+        inputUcapan.value =
+            'Selamat berbahagia Dovan & Delita! ' +
+            'Semoga Tuhan senantiasa memberkati rumah tangga kalian, ' +
+            'memberikan kebahagiaan, kasih, kesetiaan, dan keharmonisan ' +
+            'sepanjang hidup. Amin. \uD83D\uDE4F';
+    }
+
+    tombol.addEventListener('click', function () {
+        var pengirim = (namaTamu || inputNama.value || '').trim();
+        var ucapan = inputUcapan.value.trim();
+
+        if (!pengirim) {
+            alert('Nama belum tersedia. Silakan isi nama terlebih dahulu.');
+            inputNama.focus();
+            return;
+        }
+
+        if (!ucapan) {
+            alert('Silakan isi ucapan dan doa terlebih dahulu.');
+            inputUcapan.focus();
+            return;
+        }
+
+        var pesan =
+            'Shalom!\n\n' +
+            'Saya, ' + pengirim +
+            ', ingin menyampaikan ucapan dan doa untuk Dovan & Delita:\n\n' +
+            ucapan +
+            '\n\nSalam hangat dan doa terbaik. \uD83D\uDE4F';
+        var linkWA =
+            'https://wa.me/' +
+            NOMOR_WA_TUJUAN +
+            '?text=' +
+            encodeURIComponent(pesan);
+
+        window.open(linkWA, '_blank');
+    });
 })();
