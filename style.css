@@ -620,3 +620,115 @@ footer {
         scroll-behavior: auto
     }
 }
+
+/* ===== Tampilan donasi BNI ===== */
+#donasi {
+    background: var(--gading);
+    color: var(--teks);
+}
+
+#donasi .rek {
+    max-width: 390px;
+    margin: 30px auto 0;
+    padding: 30px 22px;
+    background: #fff;
+    border: 1px solid var(--emas);
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(31, 58, 51, .08);
+}
+
+#donasi .bank {
+    width: 150px;
+    height: 70px;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#donasi .logo-bank {
+    display: block;
+    max-width: 100%;
+    max-height: 65px;
+    object-fit: contain;
+}
+
+#donasi .bank-teks {
+    color: #F15A24;
+    font-size: 34px;
+    font-weight: 700;
+}
+
+#donasi .no {
+    color: var(--hijau);
+    font-size: 1.65rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin: 12px 0;
+}
+
+#donasi .an {
+    margin-bottom: 22px;
+    font-size: .9rem;
+}
+
+#donasi .salin {
+    width: 100%;
+    border-radius: 5px;
+    background: var(--hijau);
+    color: var(--gading);
+    border-color: var(--hijau);
+}
+
+#donasi .salin:hover {
+    background: var(--emas);
+    color: var(--hijau);
+}
+
+/* ===== Tampilan ucapan dan doa ===== */
+#ucapan {
+    background: var(--blush);
+}
+
+#ucapan .isian {
+    display: grid;
+    gap: 15px;
+    margin: 25px 0;
+    text-align: left;
+}
+
+#ucapan label {
+    display: block;
+    color: var(--hijau);
+    margin-bottom: 6px;
+}
+
+#ucapan input,
+#ucapan textarea {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--emas);
+    border-radius: 5px;
+    background: var(--gading);
+    color: var(--teks);
+    font: inherit;
+}
+
+#ucapan input:read-only {
+    background: #eee9df;
+    color: var(--hijau);
+    font-weight: 500;
+}
+
+#ucapan .tombol {
+    width: 100%;
+    border-radius: 5px;
+    background: var(--hijau);
+    color: #fff;
+}
+
+#ucapan .tombol:hover {
+    background: var(--emas);
+    color: var(--hijau);
+}
