@@ -179,11 +179,28 @@
             <p>Doa restu Bapak/Ibu/Saudara/i adalah anugerah terbesar bagi kami. Namun apabila ingin memberikan tanda
                 kasih, dapat melalui rekening berikut:</p>
             <div class="rek muncul">
-                <div class="bank">BNI</div>
+                <div class="bank"><img class="logo-bank" src="logo-bni.png" alt="BNI"
+                        onerror="this.outerHTML='<span class=&quot;bank-teks&quot;>BNI</span>'"></div>
                 <div class="no">2153059488</div>
                 <div class="an">a.n. Fidelis Dovan Thomas Tiran</div>
-                <button class="tombol salin" type="button" data-nomor="0000000000">Salin Nomor</button>
+                <button class="tombol salin" type="button" data-nomor="2153059488">Salin Nomor</button>
             </div>
+        </div>
+    </section>
+
+    <!-- UCAPAN & DOA -->
+    <section id="ucapan">
+        <div class="wrap">
+            <h2>Ucapan &amp; Doa</h2>
+            <p>Kirimkan ucapan dan doa untuk kedua mempelai yang berbahagia, Dovan &amp; Delita.</p>
+            <div class="isian">
+                <div><label for="namaPengirim">Nama</label><input id="namaPengirim" type="text" placeholder="Nama Anda">
+                </div>
+                <div><label for="isiUcapan">Ucapan &amp; doa</label><textarea id="isiUcapan" rows="4" maxlength="500"
+                        placeholder="Tulis ucapan dan doa Anda"></textarea></div>
+            </div>
+            <button class="tombol" id="btnUcapan" type="button">Kirim lewat WhatsApp</button>
+        </div>
     </section>
 
     <!-- PENUTUP -->
