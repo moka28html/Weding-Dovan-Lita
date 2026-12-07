@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The Wedding Dovan &amp; Delita - 11.12.26</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="terkunci">
+
+    <!-- MUSIK -->
+    <audio id="musik" src="musik.mp3" loop preload="auto"></audio>
+    <button class="musik" id="btnMusik" type="button" aria-label="Putar musik">
+        <svg class="ik-pause" viewBox="0 0 24 24">
+            <path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor" />
+        </svg>
+        <svg class="ik-play" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z" fill="currentColor" />
+        </svg>
+    </button>
+
+    <!-- COVER -->
+    <div id="cover">
+        <div class="foto-cover"><img src="tatap.jpeg" alt="Dovan dan Delita" onerror="this.style.display='none'"></div>
+        <div class="atas">THE WEDDING</div>
+        <h1>Dovan &amp; Delita</h1>
+        <div class="tgl">11.12.26</div>
+        <div class="kepada">Kepada Yth.<br>Bapak/Ibu/Saudara/i</div>
+        <div class="tamu" id="namaTamu">Nama Tamu</div>
+        <p class="maaf" style="margin:0 0 24px">Mohon maaf apabila terjadi kesalahan penulisan nama dan gelar</p>
+        <button class="tombol" id="btnBuka" type="button">Buka Undangan</button>
+    </div>
+
+    <!-- PEMBUKA -->
+    <section id="pembuka">
+        <div class="wrap">
+            <p>Tuhan membuat segala sesuatu indah pada waktunya. Indah saat Dia mempertemukan, indah saat Dia
+                menumbuhkan kasih, dan indah saat Dia mempersatukan putra dan putri kami dalam suatu ikatan pernikahan
+                Kudus</p>
+        </div>
+    </section>
+
+    <!-- MEMPELAI -->
+    <section id="mempelai">
+        <div class="latar" id="latarMempelai" aria-hidden="true">
+            <img class="aktif" src="adat 1.jpeg" alt="" loading="lazy" onerror="this.style.display='none'">
+            <img src="adat 2.jpeg" alt="" loading="lazy" onerror="this.style.display='none'">
+            <img src="cincin.jpeg" alt="" loading="lazy" onerror="this.style.display='none'">
+            <img src="adat 4.jpeg" alt="" loading="lazy" onerror="this.style.display='none'">
+            <img src="tatap bunga.jpeg" alt="" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="wrap">
+            <div class="orang muncul kiri">
+                <div class="foto-orang"><img src="Dovan.jpeg" alt="Fidelis Dovan Thomas Tiran"
+                        onerror="this.style.display='none'"></div>
+                <h3>Fidelis Dovan Thomas Tiran (Dovan)</h3>
+                <p class="ortu">Anak Kedua Dari Dua Orang Bersaudara<br>Pasangan Bpk. KONISIUS TIRAN LEUAPE (ALM)<br>dan
+                    Ibu SRI EKA WARDANI</p>
+            </div>
+            <div class="dan">&amp;</div>
+            <div class="orang muncul kanan">
+                <div class="foto-orang"><img src="Lita(1).jpeg" alt="Justi Delita Tefu"
+                        onerror="this.style.display='none'"></div>
+                <h3>Justi delita Tefu (Delita)</h3>
+                <p class="ortu">Anak Kelima Dari Lima Orang Bersaudara<br>Pasangan Bpk. ALEXANDER TEFU (Alm)<br>dan Ibu
+                    JUBLINA TEFU - TAMEON</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERI -->
+    <section id="galeri">
+        <div class="wrap muncul">
+            <h2>Galeri</h2>
+            <div class="slider" id="slider" aria-roledescription="carousel" aria-label="Galeri foto">
+                <div class="slide aktif"><img src="cincin.jpeg" alt="Foto Dovan dan Delita 1" loading="lazy"
+                        onerror="this.style.display='none'">Foto 1</div>
+                <div class="slide"><img src="cium.jpeg" alt="Foto Dovan dan Delita 2" loading="lazy"
+                        onerror="this.style.display='none'">Foto 2</div>
+                <div class="slide"><img src="adat 1.jpeg" alt="Foto Dovan dan Delita 3" loading="lazy"
+                        onerror="this.style.display='none'">Foto 3</div>
+                <div class="slide"><img src="adat 2.jpeg" alt="Foto Dovan dan Delita 4" loading="lazy"
+                        onerror="this.style.display='none'">Foto 4</div>
+                <div class="slide"><img src="tatap bunga.jpeg" alt="Foto Dovan dan Delita 5" loading="lazy"
+                        onerror="this.style.display='none'">Foto 5</div>
+                <div class="slide"><img src="tatap.jpeg" alt="Foto Dovan dan Delita 6" loading="lazy"
+                        onerror="this.style.display='none'">Foto 6</div>
+                <div class="slide"><img src="Dovan.jpeg" alt="Foto Dovan dan Delita 7" loading="lazy"
+                        onerror="this.style.display='none'">Foto 7</div>
+                <div class="slide"><img src="Lita.jpeg" alt="Foto Dovan dan Delita 8" loading="lazy"
+                        onerror="this.style.display='none'">Foto 8</div>
+                <div class="slide"><img src="adat 4.jpeg" alt="Foto Dovan dan Delita 9" loading="lazy"
+                        onerror="this.style.display='none'">Foto 9</div>
+                <div class="slide"><img src="cium.jpeg" alt="Foto Dovan dan Delita 10" loading="lazy"
+                        onerror="this.style.display='none'">Foto 10</div>
+                <div class="slide"><img src="tatap bunga.jpeg" alt="Foto Dovan dan Delita 11" loading="lazy"
+                        onerror="this.style.display='none'">Foto 11</div>
+                <button class="nav prev" type="button" aria-label="Foto sebelumnya">&#8249;</button>
+                <button class="nav next" type="button" aria-label="Foto berikutnya">&#8250;</button>
+            </div>
+            <div class="titik" id="titik"></div>
+        </div>
+    </section>
+
+    <!-- ACARA -->
+    <section id="acara">
+        <div class="wrap">
+            <p>Dengan segala kerendahan hati<br>dengan ungkapan syukur atas karunia Tuhan,<br>kami mengundang
+                Bapak/Ibu/Saudara/i<br>untuk menghadiri rangkaian acara peminangan &amp; pernikahan putra dan putri
+                kami<br>yang diselenggarakan :</p>
+            <div class="kartu">
+                <div class="hari">Jumat, 11 Desember 2026</div>
+                <h3>PEMINANGAN</h3>
+                <div class="jam">10:00 WIB</div>
+                <p>Rumah Ibu JUBLINA TEFU<br>JL. Mahoni No.I RT.023 / RW.010<br>Kelurahan Oepura</p>
+                <a class="tombol lokasi" target="_blank" rel="noopener"
+                    href="https://maps.app.goo.gl/F4AxqDYvngeXts3k8"><svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.500A2.500 2.500 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5z"
+                            fill="currentColor" />
+                    </svg>Lihat Lokasi</a>
+            </div>
+            <div class="kartu">
+                <div class="hari">Jumat, 11 Desember 2026</div>
+                <h3>PEMBERKATAN NIKAH</h3>
+                <div class="jam">15:00 WIB</div>
+                <p>GEREJA IMANUEL<br>OEPURA</p>
+                <a class="tombol lokasi" target="_blank" rel="noopener"
+                    href="https://maps.app.goo.gl/aNuHW5RAHFRfyUm8A"><svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.500A2.500 2.500 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5z"
+                            fill="currentColor" />
+                    </svg>Lihat Lokasi</a>
+            </div>
+            <div class="kartu">
+                <div class="hari">Jumat, 11 Desember 2026</div>
+                <h3>RESEPSI</h3>
+                <div class="jam">18:00 WIB</div>
+                <p>Rumah Ibu JUBLINA TEFU<br>JL. Mahoni No.I RT.023 / RW.010<br>Kelurahan Oepura</p>
+                <a class="tombol lokasi" target="_blank" rel="noopener"
+                    href="https://maps.app.goo.gl/F4AxqDYvngeXts3k8"><svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.500A2.500 2.500 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5z"
+                            fill="currentColor" />
+                    </svg>Lihat Lokasi</a>
+            </div>
+            <div id="hitung" aria-live="off">
+                <div class="kotak"><b id="h">0</b><span>Hari</span></div>
+                <div class="kotak"><b id="j">0</b><span>Jam</span></div>
+                <div class="kotak"><b id="m">0</b><span>Menit</span></div>
+                <div class="kotak"><b id="d">0</b><span>Detik</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DONASI -->
+    <section id="donasi">
+        <div class="wrap">
+            <h2>Donasi</h2>
+            <p>Doa restu Bapak/Ibu/Saudara/i adalah anugerah terbesar bagi kami. Namun apabila ingin memberikan tanda
+                kasih, dapat melalui rekening berikut:</p>
+            <div class="rek muncul">
+                <div class="bank">NAMA BANK</div>
+                <div class="no">0000000000</div>
+                <div class="an">a.n. Fidelis Dovan Thomas Tiran</div>
+                <button class="tombol salin" type="button" data-nomor="0000000000">Salin Nomor</button>
+            </div>
+            <div class="rek muncul">
+                <div class="bank">NAMA BANK</div>
+                <div class="no">0000000000</div>
+                <div class="an">a.n. Justi Delita Tefu</div>
+                <button class="tombol salin" type="button" data-nomor="0000000000">Salin Nomor</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PENUTUP -->
+    <section id="penutup">
+        <div class="wrap">
+            <h2>Kami yang Berbahagia,</h2>
+            <div class="keluarga">
+                <div>KELUARGA BESAR TIRAN<br>KELUARGA BESAR LUEAPE<br>KELUARGA BESAR TINENTI<br>KELUARGA BESAR
+                    HURU<br>KELUARGA BESAR PASSU<br>KELUARGA BPK. ALBERT A. KASEH</div>
+                <div>KELUARGA BESAR TEFU<br>KELUARGA BESAR TAMEON<br>KELUARGA BESAR SILA<br>KELUARGA BESAR
+                    ADONIS<br>KELUARGA BESAR SONBAI<br>KELUARGA BPK. JITRO E. TLONAEN</div>
+            </div>
+            <div class="nama">Dovan &amp; Delita</div>
+        </div>
+    </section>
+
+    <footer>Dovan &amp; Delita</footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
